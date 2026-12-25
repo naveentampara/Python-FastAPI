@@ -5,6 +5,7 @@ Books = [
     "title": "The Alchemist",
     "author": "Paulo Coelho",
     "published_year": 1988,
+    "published_date": 1988,
     "genre": "Fiction"
   },
   {
@@ -12,6 +13,7 @@ Books = [
     "title": "Brida",
     "author": "Paulo Coelho",
     "published_year": 1990,
+    "published_date": 1990,
     "genre": "Fantasy"
   },
   {
@@ -19,6 +21,7 @@ Books = [
     "title": "Atomic Habits",
     "author": "James Clear",
     "published_year": 2018,
+    "published_date": 2018,
     "genre": "Self-help"
   },
   {
@@ -26,6 +29,7 @@ Books = [
     "title": "The Power of Now",
     "author": "Eckhart Tolle",
     "published_year": 1997,
+    "published_date": 1997,
     "genre": "Spirituality"
   },
   {
@@ -33,6 +37,7 @@ Books = [
     "title": "Eleven Minutes",
     "author": "Paulo Coelho",
     "published_year": 2003,
+    "published_date": 2003,
     "genre": "Romance"
   },
   {
@@ -40,6 +45,7 @@ Books = [
     "title": "Deep Work",
     "author": "Cal Newport",
     "published_year": 2016,
+    "published_date": 2016,
     "genre": "Productivity"
   },
   {
@@ -47,6 +53,7 @@ Books = [
     "title": "Ikigai",
     "author": "Hector Garcia",
     "published_year": 2016,
+    "published_date": 2016,
     "genre": "Self-help"
   },
   {
@@ -54,6 +61,7 @@ Books = [
     "title": "The 5 AM Club",
     "author": "Robin Sharma",
     "published_year": 2018,
+    "published_date": 2018,
     "genre": "Self-help"
   }
 ]
