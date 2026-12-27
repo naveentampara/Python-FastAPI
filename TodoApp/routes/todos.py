@@ -5,6 +5,7 @@ from starlette import status
 import models
 from models import Todos ,TodoItem
 from database import engine, SessionLocal
+from routes.auth import get_current_user
 
 router = APIRouter()
 
@@ -18,6 +19,7 @@ def get_db():
         db.close()
 
 db_session= Annotated[Session, Depends(get_db)]
+user_dependency = Annotated[dict, Depends(get_current_user)]
 
 @router.get("/")
 async def get_all_todos(db:db_session):
@@ -25,15 +27,19 @@ async def get_all_todos(db:db_session):
 
 
 @router.get("/todo/{id}", status_code = status.HTTP_200_OK)
-async def get_todo_by_id(db:db_session,id:int):
+async def get_todo_by_id(user:user_dependency, db:db_session,id:int):
+    if user is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Unauthorized user")
     item = db.query(Todos).filter(Todos.id == id).first()
     if item is None:
         raise HTTPException(status_code = 404, detail="Item not found")
     return item
 
 @router.post("/todo/new", status_code= status.HTTP_201_CREATED)
-async def create_new_todo(db:db_session, req_item:TodoItem):
-    item = Todos(**req_item.dict())
+async def create_new_todo(user:user_dependency, db:db_session, req_item:TodoItem):
+    if user is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Unauthorized user")
+    item = Todos(**req_item.dict(), owner=user.get("id"))
     db.add(item)
     db.commit()
     return item
