@@ -37,7 +37,7 @@ async def create_new_user(db:db_session, user_data:UserModel):
         last_name  = user_data.last_name,
         hashed_password=bcrypt.hash(user_data.password),
         role=user_data.role,
-        is_active = user_data.is_active
+        is_active = user_data.is_active,
     )
     db.add(user)
     db.commit()

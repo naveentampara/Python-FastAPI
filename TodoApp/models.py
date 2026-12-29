@@ -17,7 +17,6 @@ class User(Base):
 
 
 
-
 class Todos(Base):
     __tablename__ = "todos"
     id = Column(Integer, primary_key=True, index=True)
